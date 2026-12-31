@@ -1,0 +1,17 @@
+{
+  "name": "phigros-engine",
+  "version": "1.0.0",
+  "description": "Custom Phigros Engine for Sonolus",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "sonolus-build"
+  },
+  "dependencies": {
+    "@sonolus/core": "^1.0.0",
+    "sonolus.js": "^0.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
