@@ -1,0 +1,10 @@
+{
+  "sections": [
+    {
+      "title": "Engines",
+      "icon": "engine",
+      "itemType": "engine",
+      "items": []
+    }
+  ]
+}
