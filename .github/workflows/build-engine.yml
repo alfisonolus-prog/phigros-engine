@@ -1,0 +1,53 @@
+name: Build Phigros Engine & Setup Folders
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch: # Memungkinkan kamu menjalankan workflow ini secara manual lewat tombol di HP
+
+permissions:
+  contents: write # Izin agar GitHub Actions bisa membuat folder & menyimpan hasil build ke repo
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Buat Struktur Folder Standar Sonolus
+        run: |
+          mkdir -p src/engine/configuration
+          mkdir -p src/engine/data/archetypes
+          mkdir -p sonolus/engines
+          mkdir -p sonolus/skins
+          mkdir -p sonolus/effects
+          mkdir -p sonolus/particles
+          mkdir -p repository
+          touch sonolus/skins/.gitkeep sonolus/effects/.gitkeep sonolus/particles/.gitkeep repository/.gitkeep
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cek & Compile Engine (Jika package.json sudah ada)
+        run: |
+          if [ -f "package.json" ]; then
+            npm install
+            npm run build
+            cp -r dist/* repository/ 2>/dev/null || true
+          else
+            echo "package.json belum dibuat, melewati tahap compile."
+          fi
+
+      - name: Simpan Folder & Hasil Build ke GitHub
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add .
+          git commit -m "Auto-setup folder & build engine" || echo "Tidak ada perubahan baru"
+          git push
