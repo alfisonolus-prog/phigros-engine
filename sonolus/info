@@ -1,0 +1,14 @@
+{
+  "title": "Phigros Custom Engine Server",
+  "buttons": [
+    { "type": "level" },
+    { "type": "skin" },
+    { "type": "background" },
+    { "type": "effect" },
+    { "type": "particle" },
+    { "type": "engine" }
+  ],
+  "configuration": {
+    "options": []
+  }
+}
